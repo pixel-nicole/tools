@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Toolbox</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Dark Mode Defaults */
+            --bg-main: #121212;
+            --bg-nav: #1a1a1a;
+            --text-main: #e0e0e0;
+            --text-muted: #a0a0a0;
+            --border-color: #333;
+            --input-bg: #1e1e1e;
+            --accent: #3b82f6;
+            --accent-hover: #2563eb;
+            --btn-sec-bg: #2a2a2a;
+            --btn-sec-text: #e0e0e0;
+            --btn-sec-border: #444;
+            --btn-sec-hover: #3a3a3a;
+            --item-bg: #1e1e1e;
+            --item-hover: #242424;
+            --item-border-hover: #3b82f6;
+            --copied-bg: #121212;
+            --copied-text: #555;
+            --copied-border: #1f1f1f;
+            --copied-border-hover: #333;
+            --success-bg: #132f20;
+            --success-text: #81c995;
+            --success-border: #2e6b31;
+        }
+
+        [data-theme="light"] {
+            /* Light Mode Overrides */
+            --bg-main: #f8f9fa;
+            --bg-nav: #ffffff;
+            --text-main: #333333;
+            --text-muted: #666666;
+            --border-color: #cccccc;
+            --input-bg: #ffffff;
+            --accent: #0066cc;
+            --accent-hover: #0052a3;
+            --btn-sec-bg: #ffffff;
+            --btn-sec-text: #666666;
+            --btn-sec-border: #cccccc;
+            --btn-sec-hover: #f0f0f0;
+            --item-bg: #ffffff;
+            --item-hover: #fcfcfc;
+            --item-border-hover: #99c2ff;
+            --copied-bg: #f5f5f5;
+            --copied-text: #999999;
+            --copied-border: #eeeeee;
+            --copied-border-hover: #dddddd;
+            --success-bg: #e6ffe6;
+            --success-text: #006600;
+            --success-border: #99cc99;
+        }
+
+        body {
+            font-family: 'Poppins', -apple-system, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        /* --- Navigation Bar --- */
+        .navbar {
+            background-color: var(--bg-nav);
+            border-bottom: 1px solid var(--border-color);
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            height: 70px; 
+            box-sizing: border-box;
+        }
+
+        .brand {
+            font-size: 1.25rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-main);
+        }
+
+        .brand:hover {
+            color: var(--accent);
+        }
+
+        #themeToggle {
+            background: none;
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 0 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            min-width: 140px; 
+            height: 40px; 
+            box-sizing: border-box;
+            transition: all 0.2s;
+        }
+
+        #themeToggle:hover {
+            background-color: var(--btn-sec-hover);
+        }
+
+        /* --- Main Content Area --- */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .view {
+            display: none;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        .view.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .view-header {
+            margin-bottom: 1.5rem;
+        }
+
+        .view-header h1 {
+            margin: 0 0 0.5rem 0;
+            font-size: 1.75rem;
+        }
+        
+        .view-header p {
+            margin: 0;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* --- Home Grid Styles --- */
+        .tool-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .tool-card {
+            background-color: var(--item-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            box-sizing: border-box;
+        }
+
+        .tool-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .tool-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .tool-card h2 {
+            margin: 0;
+            font-size: 1.2rem;
+        }
+
+        .tool-card p {
+            margin: 0;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            flex-grow: 1;
+            line-height: 1.5;
+        }
+
+        /* --- Splitter Tool Styles --- */
+        .controls { display: flex; gap: 1rem; margin-bottom: 1rem; }
+        .control-group { display: flex; flex-direction: column; gap: 0.5rem; width: 100%; max-width: 300px; }
+        label { font-weight: 500; font-size: 0.9rem; color: var(--text-muted); }
+        
+        input[type="text"], textarea {
+            background-color: var(--input-bg);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-family: 'Poppins', sans-serif;
+            transition: border-color 0.2s, background-color 0.3s, color 0.3s;
+            box-sizing: border-box;
+            width: 100%;
+        }
+        
+        input[type="text"] { padding: 0.6rem; font-size: 1rem; }
+        input[type="text"]:focus, textarea:focus { outline: none; border-color: var(--accent); }
+        
+        textarea {
+            height: 250px; padding: 0.75rem; font-size: 1rem;
+            resize: vertical; margin-bottom: 1rem;
+        }
+        
+        .button-group { display: flex; gap: 1rem; }
+        
+        button.primary {
+            background-color: var(--accent); color: #ffffff;
+            border: 1px solid transparent; 
+            padding: 0.75rem 1.5rem; border-radius: 6px; font-size: 1rem;
+            font-family: 'Poppins', sans-serif; font-weight: 500; cursor: pointer;
+            transition: background-color 0.2s, transform 0.1s;
+            box-sizing: border-box;
+            height: 46px; 
+        }
+        button.primary:hover { background-color: var(--accent-hover); }
+        button.primary:active { transform: scale(0.98); }
+        
+        button.secondary {
+            background-color: var(--btn-sec-bg); color: var(--btn-sec-text);
+            border: 1px solid var(--btn-sec-border); padding: 0.75rem 1.5rem;
+            border-radius: 6px; font-size: 1rem; font-family: 'Poppins', sans-serif;
+            font-weight: 500; cursor: pointer; transition: all 0.2s;
+            box-sizing: border-box;
+            height: 46px; 
+        }
+        button.secondary:hover { background-color: var(--btn-sec-hover); }
+        
+        .stats { margin: 1.5rem 0 1rem; font-size: 0.9rem; color: var(--text-muted); }
+        .result-item {
+            background-color: var(--item-bg); border: 1px solid var(--border-color);
+            padding: 1rem; margin-bottom: 0.75rem; border-radius: 6px; cursor: pointer;
+            white-space: pre-wrap; transition: all 0.2s; position: relative;
+            line-height: 1.5;
+        }
+        .result-item:hover {
+            border-color: var(--item-border-hover); background-color: var(--item-hover);
+        }
+        .result-item.already-copied {
+            background-color: var(--copied-bg); color: var(--copied-text);
+            border-color: var(--copied-border);
+        }
+        .result-item.already-copied:hover { border-color: var(--copied-border-hover); }
+        .result-item.just-copied {
+            background-color: var(--success-bg) !important;
+            border-color: var(--success-border) !important;
+            color: var(--success-text) !important;
+        }
+        .result-item.just-copied::after {
+            content: "Copied!"; position: absolute; top: 1rem; right: 1rem;
+            font-weight: 600; font-size: 0.8rem; color: var(--success-text);
+        }
+
+        /* ==========================================
+           MOBILE RESPONSIVENESS
+           ========================================== */
+        @media (max-width: 600px) {
+            .navbar {
+                padding: 0 1rem; /* tighter edges */
+            }
+            
+            .brand {
+                font-size: 1.1rem; /* slightly smaller logo text */
+            }
+
+            #themeToggle {
+                min-width: unset;
+                width: 44px; /* square touch target */
+                height: 44px;
+                padding: 0;
+            }
+            
+            /* Hide the text label on mobile, just show the sun/moon emoji */
+            #themeToggle .btn-text {
+                display: none; 
+            }
+
+            .container {
+                padding: 1.5rem 1rem;
+            }
+
+            .view-header h1 {
+                font-size: 1.5rem;
+            }
+
+            .control-group {
+                max-width: 100%; /* separator input takes full width */
+            }
+
+            .button-group {
+                flex-direction: column; /* Stack buttons vertically */
+                gap: 0.75rem;
+            }
+
+            button.primary, button.secondary {
+                width: 100%; /* Make buttons full width */
+            }
+            
+            textarea {
+                height: 200px; /* Slightly shorter on mobile */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="brand" onclick="navigateTo('home')">
+            🧰 My Toolbox
+        </div>
+        <button id="themeToggle">
+            <span class="btn-icon">☀️</span>
+            <span class="btn-text">Light Mode</span>
+        </button>
+    </nav>
+
+    <div class="container">
+        
+        <div id="homeView" class="view active">
+            <div class="view-header">
+                <h1>Welcome Back</h1>
+                <p>Select a tool below to get started.</p>
+            </div>
+
+            <div class="tool-grid">
+                <div class="tool-card" onclick="navigateTo('splitter')">
+                    <div class="tool-icon">✂️</div>
+                    <h2>List Splitter</h2>
+                    <p>Split multi-line text into clickable, one-touch copyable blocks based on a custom separator.</p>
+                </div>
+                
+                <div class="tool-card" style="opacity: 0.5; cursor: default;">
+                    <div class="tool-icon">➕</div>
+                    <h2>Coming Soon</h2>
+                    <p>Add more tools to your HTML file to see them appear here.</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="splitterView" class="view">
+            <div class="view-header">
+                <h1>List Splitter</h1>
+                <p>Paste your text, enter a custom separator, and click blocks to copy them.</p>
+            </div>
+
+            <div class="controls">
+                <div class="control-group">
+                    <label for="separatorInput">Separator:</label>
+                    <input type="text" id="separatorInput" value="&" placeholder="Enter separator...">
+                </div>
+            </div>
+
+            <textarea id="inputText" placeholder="Paste your text here..."></textarea>
+            
+            <div class="button-group">
+                <button onclick="processText()" class="primary">Split List</button>
+                <button onclick="resetCopies()" class="secondary">Reset Copied States</button>
+            </div>
+
+            <div class="stats" id="statsDisplay">Total Results: 0</div>
+            <div id="resultsContainer"></div>
+        </div>
+
+    </div>
+
+    <script>
+        // --- Navigation Logic ---
+        function navigateTo(viewId) {
+            const views = document.querySelectorAll('.view');
+            views.forEach(view => view.classList.remove('active'));
+
+            const targetView = document.getElementById(viewId + 'View');
+            if(targetView) {
+                targetView.classList.add('active');
+            }
+            
+            window.scrollTo(0, 0);
+        }
+
+        // --- Theme Toggle Logic ---
+        const themeToggleBtn = document.getElementById('themeToggle');
+        const themeIcon = themeToggleBtn.querySelector('.btn-icon');
+        const themeText = themeToggleBtn.querySelector('.btn-text');
+        
+        let currentTheme = localStorage.getItem('list-splitter-theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', currentTheme);
+        updateToggleButton();
+
+        themeToggleBtn.addEventListener('click', () => {
+            currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', currentTheme);
+            localStorage.setItem('list-splitter-theme', currentTheme);
+            updateToggleButton();
+        });
+
+        function updateToggleButton() {
+            themeIcon.textContent = currentTheme === 'dark' ? '☀️' : '🌙';
+            themeText.textContent = currentTheme === 'dark' ? 'Light Mode' : 'Dark Mode';
+        }
+
+        // --- Core Splitter Logic ---
+        function processText() {
+            const rawText = document.getElementById('inputText').value;
+            const separator = document.getElementById('separatorInput').value;
+            const container = document.getElementById('resultsContainer');
+            const stats = document.getElementById('statsDisplay');
+            
+            container.innerHTML = '';
+            
+            if (!rawText) {
+                stats.textContent = "Total Results: 0";
+                return;
+            }
+
+            let items = [];
+            
+            if (separator) {
+                items = rawText.split(separator);
+            } else {
+                items = rawText.split(/\n\n+/); 
+            }
+
+            items = items.map(item => item.trim()).filter(item => item.length > 0);
+
+            stats.textContent = `Total Results: ${items.length} (Click an item to copy it to your clipboard)`;
+
+            items.forEach(itemText => {
+                const div = document.createElement('div');
+                div.className = 'result-item';
+                div.textContent = itemText;
+                
+                div.addEventListener('click', async () => {
+                    try {
+                        await navigator.clipboard.writeText(itemText);
+                        
+                        div.classList.add('already-copied');
+                        div.classList.add('just-copied');
+                        
+                        setTimeout(() => {
+                            div.classList.remove('just-copied');
+                        }, 1200);
+                        
+                    } catch (err) {
+                        console.error('Failed to copy!', err);
+                        alert('Clipboard copy failed. Your browser might require HTTPS or special permissions for this feature.');
+                    }
+                });
+
+                container.appendChild(div);
+            });
+        }
+
+        function resetCopies() {
+            const allItems = document.querySelectorAll('.result-item');
+            allItems.forEach(item => {
+                item.classList.remove('already-copied');
+                item.classList.remove('just-copied');
+            });
+        }
+    </script>
+</body>
+</html>
